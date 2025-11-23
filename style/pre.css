@@ -1,0 +1,167 @@
+*{margin:0;padding:0;border:0;list-style:none}
+html,body{width:100%; position:relative;font-style:normal;-webkit-font-smoothing:antialiased;-webkit-text-stroke-width:0px;-moz-osx-font-smoothing:grayscale}
+a{text-decoration:none;-webkit-tap-highlight-color:transparent}
+input,select,textarea,button{outline:none}
+img{ width:100%; display: block;}
+body{background-color:#000; color:#fff; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;}
+
+.hero-copy{position:absolute; top:140px; left:50%; transform:translateX(-50%); max-width:760px; text-align:center; padding:0 20px}
+.hero-copy .logo-row img{max-width:220px; margin:0 auto 24px}
+.hero-copy h1{font-size:48px; letter-spacing:2px; margin-bottom:16px}
+.hero-copy p{font-size:20px; line-height:1.6}
+.cta-group{margin-top:32px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap}
+.cta-btn{padding:14px 32px; border:1px solid rgba(255,255,255,.6); border-radius:999px; font-size:18px; color:#fff; transition:.3s}
+.cta-btn:hover{background-color:rgba(255,255,255,.12)}
+.cta-btn--ghost{border-color:transparent; background:rgba(0,0,0,.35); color:#0ff}
+.content-panel{max-width:980px; margin:0 auto 40px; padding:48px 32px; background:rgba(0,0,0,.65); border:1px solid rgba(255,255,255,.2); color:#fff}
+.content-panel--wide{max-width:1100px}
+.prereg-panel{margin-top:80px}
+.panel-title{font-size:34px; text-align:center; margin-bottom:24px}
+.panel-desc{font-size:18px; line-height:1.8; margin-bottom:24px; text-align:center}
+.milestone-list{font-size:18px; line-height:1.8}
+.signup-form{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:24px}
+.signup-form input,
+.signup-form select{padding:14px; border-radius:6px; border:none}
+.primary-action{padding:16px 48px; font-size:18px; border:none; border-radius:999px; background:linear-gradient(90deg,#eabd68,#f8df9a); cursor:pointer}
+.panel-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px}
+.panel-card{background:rgba(255,255,255,.05); padding:20px; border-radius:8px}
+.character-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px}
+.character-card img{border-radius:8px}
+.character-card figcaption{margin-top:12px; text-align:center}
+.social-panel{max-width:720px; margin-bottom:100px; text-align:center}
+.social-links{display:flex; justify-content:center; gap:24px}
+.social-links img{width:60px}
+
+@media (max-width:768px){
+	.hero-copy{top:80px}
+	.hero-copy h1{font-size:32px}
+	.hero-copy p{font-size:18px}
+	.content-panel{padding:32px 20px}
+	.primary-action{width:100%}
+}
+
+/*横屏*/
+@media only screen (orientation:landscape),(min-width: 1080px){
+	.wrapper{ position:absolute; width:100%; transform-origin: 0 0}
+	.float_box{ width: 157px; height:399px; background-image:url(img/pre/float_bg.png); position: fixed; top:60px; right:40px; z-index:4; padding: 35px 0 0 47px; box-sizing:border-box; }
+	.float_box a{ width:78px; display:block; margin:30px auto;}
+	.float_box a img{ transition: .5s}
+	.float_box a:last-child{ transform:rotate(-90deg); width:96px }
+	.float_box a:hover img{ transform:translateY(-3px); }
+	.float_box a:last-child:hover img{ transform:translateX(3px); }
+
+	.part{ width:100%; position: relative; overflow: hidden; background-position:top center; background-size: 100% 100%;}
+	.part_1{ background-image:url(img/pre/pc_01.jpg); height:1100px; }
+	/* ORIGINAL (causes footer overlap) - RESTORED */
+	.part_2{ background-image:url(img/pre/pc_02.jpg); height:1060px; overflow: hidden; position: relative;}
+	/* FIXED: allow content height + spacing for footer - TEMPORARILY DISABLED
+	.part_2{ background-image:url(img/pre/pc_02.jpg); min-height:1060px; overflow: visible; position: relative; padding-bottom: 150px;}
+	*/
+
+	.part_1 .download{ width:120px; position: absolute; top:185px; left:55px; }
+	.part_1 .download a{ margin:10px 0; display:block; transition: .5s}
+	.part_1 .download a:hover{ transform:translateY(-2px); }
+	.part_1 .button{ width:460px; display:block; position: absolute; top:710px; left:50%; margin-left:-230px; transition: .5s}
+	.part_1 .button:hover{ transform:scale(1.02); }
+	.part_1:after{ content:""; display:block; width:146px; height:81px; background-image:url(img/pre/arrow.png); position: absolute; bottom:130px; left:50%; margin-left:-73px; animation: flash .5s infinite alternate linear;}
+
+	@keyframes flash{
+	    from{transform: translateY(-5px); }
+	    to{transform: translateY(5px);}
+	}
+
+	.part_2 .focus{ width: 420px; height: 747px; position: relative; margin: 20px auto 0; z-index: 1; border: 1px #fff solid; box-shadow: 0 0 15px #fff}
+	.part_2 .focus img{ display: block; transition: .5s; width: 100%; object-fit: cover}
+	.part_2 .focus ul li{ overflow: hidden; width: 420px; height: 747px; }
+	.part_2 .flex-viewport{ width: 420px; height: 747px; overflow: hidden; z-index:2 }
+	.part_2 .focus .flex-direction-nav a{ width:159px; height: 133px; background-image: url(/style/img/pre/ico_arrow.png); display:block; position: absolute; top:50%; margin-top:-68px; overflow:hidden; text-indent:-999px; transition:.5s }
+	.part_2 .focus .flex-direction-nav a.flex-prev{ left: -280px; transform: rotateY(180deg);}
+	.part_2 .focus .flex-direction-nav a.flex-next{ right: -280px; }
+	.part_2 .focus .flex-direction-nav a:hover{ transform:translateX(5px); }
+	.part_2 .focus .flex-direction-nav a.flex-prev:hover{transform: rotateY(180deg) translateX(5px);}
+
+	.part_2 .button{ width:500px; display:block; position: absolute; top:740px; left:50%; margin-left:-250px; transition: .5s; z-index: 2}
+	.part_2 .button:hover{ transform:scale(1.02); }
+
+	/* Custom content section */
+	.part_3{ width:100%; position: relative; background-color:#000; padding:80px 0 0; min-height:auto; overflow: visible;}
+	.part_3 .content-panel{ margin-bottom:60px; }
+	.part_3 .prereg-panel{ margin-top:0; }
+
+	/* ORIGINAL (causes footer overlap - absolute positioning) - RESTORED */
+	.footer{ width:100%; height:110px; background-color:rgba(0, 0, 0, .65); position: absolute; bottom:0; left:0; z-index: 3}
+	/* Footer in part_3 uses relative positioning */
+	.part_3 .footer{ position: relative; margin-top:40px; }
+	/* FIXED: footer in normal document flow with spacing - TEMPORARILY DISABLED
+	.footer{ width:100%; height:110px; background-color:rgba(0, 0, 0, .65); position: relative; z-index: 3; margin-top: 20px}
+	*/
+	.footer .logo{ width:100%; text-align: center; padding-top: 12px}
+	.footer .logo img{ display:inline-block; width:170px; margin:0 10px }
+	.footer .logo img:last-child{ width:160px }
+	.footer .foot_info{ text-align: center; font-size:16px; color: #fff}
+	.footer .foot_info a{ color:#fff; display:inline-block; margin:0 10px }
+	.footer .foot_info a:hover{ color:#ce0000 }
+
+}
+
+
+/*竖屏*/
+@media only screen (orientation:portrait),(max-width: 1080px){
+	.float_box{ width: 3.2rem; height:8rem; background-image:url(img/pre/float_bg.png); background-size: 100% 100%; position: fixed; top:6rem; right:0; z-index:4; padding: .9rem 0 0 .9rem; box-sizing:border-box; }
+	.float_box a{ width:1.6rem; display:block; margin:.5rem auto;}
+	.float_box a img{ transition: .5s}
+	.float_box a:last-child{ transform:rotate(-90deg); width:2rem }
+	.float_box a:hover img{ transform:translateY(-3px); }
+	.float_box a:last-child:hover img{ transform:translateX(3px); }
+
+	.part{ width:100%; position: relative; background-size:100% 100% }
+	.part_1{ background-image:url(img/pre/m_01.jpg); height:25.6rem; z-index: 2}
+	/* ORIGINAL (causes footer overlap) - RESTORED */
+	.part_2{ background-image:url(img/pre/m_02.jpg); height:25.6rem; overflow: hidden; position: relative; z-index: 1}
+	/* FIXED: allow content height + spacing for footer - TEMPORARILY DISABLED
+	.part_2{ background-image:url(img/pre/m_02.jpg); min-height:25.6rem; overflow: visible; position: relative; z-index: 1; padding-bottom: 4rem}
+	*/
+
+	.part_1 .download{ width:2.6rem; position: absolute; top:48.5rem; left:.5rem; z-index:3 }
+	.part_1 .download a{ margin:.18rem 0; display:block; transition: .5s}
+	.part_1 .download a:hover{ transform:translateY(-2px); }
+	.part_1 .button{ width:9.2rem; display:block; position: absolute; top:20.5rem; left:50%; margin-left:-4.6rem; transition: .5s}
+	.part_1 .button:hover{ transform:scale(1.02); }
+	.part_1:after{ content:""; display:block; width:3rem; height:1.6rem; background-image:url(img/pre/arrow.png); background-size: 100% 100%; position: absolute; bottom:0; left:50%; margin-left:-1.5rem; animation: flash .5s infinite alternate linear;}
+
+	@keyframes flash{
+	    from{transform: translateY(-.1rem); }
+	    to{transform: translateY(.1rem);}
+	}
+
+
+	.part_2 .focus{ width: 8.4rem; height: 14.9rem; position: relative; margin: 3.8rem auto 0; z-index: 1; border: 1px #fff solid; box-shadow: 0 0 .5rem #fff}
+	.part_2 .focus img{ display: block; transition: .5s; width: 100%; object-fit: cover}
+	.part_2 .focus ul li{ overflow: hidden; width: 8.4rem; height: 14.9rem; }
+	.part_2 .flex-viewport{ width: 8.4rem; height: 14.9rem; overflow: hidden; z-index:2 }
+	.part_2 .focus .flex-direction-nav a{ width:3rem; height: 2.6rem; background-image: url(/style/img/pre/ico_arrow.png); background-size: 100% 100%; display:block; position: absolute; top:50%; margin-top:-68px; overflow:hidden; text-indent:-999px; transition:.5s }
+	.part_2 .focus .flex-direction-nav a.flex-prev{ left: -3.3rem; transform: rotateY(180deg);}
+	.part_2 .focus .flex-direction-nav a.flex-next{ right: -3.3rem; }
+
+	.part_2 .button{ width:10rem; display:block; position: absolute; top:18.3rem; left:50%; margin-left:-5rem; transition: .5s; z-index: 2}
+	.part_2 .button:hover{ transform:scale(1.02); }
+
+	/* Custom content section */
+	.part_3{ width:100%; position: relative; background-color:#000; padding:2rem 0 0; min-height:auto; overflow: visible;}
+	.part_3 .content-panel{ margin-bottom:1.5rem; }
+	.part_3 .prereg-panel{ margin-top:0; }
+
+	/* ORIGINAL (causes footer overlap - absolute positioning) - RESTORED */
+	.footer{ width:100%; height:3rem; background-color:rgba(0, 0, 0, .65); position: absolute; bottom:0; left:0; z-index: 3}
+	/* Footer in part_3 uses relative positioning */
+	.part_3 .footer{ position: relative; margin-top:1rem; }
+	/* FIXED: footer in normal document flow with spacing - TEMPORARILY DISABLED
+	.footer{ width:100%; height:3rem; background-color:rgba(0, 0, 0, .65); position: relative; z-index: 3; margin-top: 1rem}
+	*/
+	.footer .logo{ width:100%; text-align: center; padding-top: .3rem}
+	.footer .logo img{ display:inline-block; width:3.5rem; margin:0 .3rem }
+	.footer .logo img:last-child{ width:3.4rem }
+	.footer .foot_info{ text-align: center; font-size:.5rem; color: #fff}
+	.footer .foot_info a{ color:#fff; display:inline-block; margin:0 .3rem }
+	.footer .foot_info a:hover{ color:#ce0000 }
+}
